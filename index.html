@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Be My Valentine 💖</title>
+
+<style>
+    body {
+        margin: 0;
+        height: 100vh;
+        background: linear-gradient(135deg, #ff758c, #ff7eb3);
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        font-family: 'Segoe UI', sans-serif;
+        overflow: hidden;
+    }
+
+    .card {
+        background: white;
+        padding: 40px;
+        border-radius: 20px;
+        text-align: center;
+        box-shadow: 0 20px 40px rgba(0,0,0,0.2);
+        width: 320px;
+    }
+
+    h1 {
+        color: #ff4d6d;
+        margin-bottom: 10px;
+    }
+
+    p {
+        color: #555;
+        margin-bottom: 30px;
+    }
+
+    .buttons {
+        position: relative;
+        height: 60px;
+    }
+
+    button {
+        padding: 12px 25px;
+        font-size: 16px;
+        border: none;
+        border-radius: 30px;
+        cursor: pointer;
+        position: absolute;
+        transition: 0.3s;
+    }
+
+    #yes {
+        background: #ff4d6d;
+        color: white;
+        left: 30px;
+    }
+
+    #no {
+        background: #ddd;
+        color: #333;
+        right: 30px;
+    }
+
+    .love {
+        position: fixed;
+        inset: 0;
+        background: rgba(0,0,0,0.7);
+        display: none;
+        justify-content: center;
+        align-items: center;
+        flex-direction: column;
+        text-align: center;
+        color: white;
+    }
+
+    .love h2 {
+        font-size: 32px;
+        color: #ff9aa2;
+    }
+
+    .heart {
+        font-size: 80px;
+        animation: pulse 1s infinite;
+    }
+
+    @keyframes pulse {
+        0% { transform: scale(1); }
+        50% { transform: scale(1.2); }
+        100% { transform: scale(1); }
+    }
+</style>
+</head>
+
+<body>
+
+<div class="card">
+    <h1>Hey Princesssss 💕</h1>
+    <p>Will you be my Valentine?</p>
+
+
+    <div class="buttons">
+        <button id="yes">Yes 💖</button>
+        <button id="no">No 😜</button>
+    </div>
+</div>
+
+<div class="love" id="love">
+    <div class="heart">❤️</div>
+    <img src="./images/Trending Vibe GIF by Darwin.gif" alt="Love GIF" class="gif">
+    <h2>You just made me the happiest person alive 💕</h2>
+    <h3>Very Good mutki/ butki BUBUUUUU 🥹</h3>
+</div>
+
+<!-- 🎵 Audio tag (add your music file later) -->
+<audio id="loveSong" src="./audio/supreme-wishes-hasan-raheem-x-talwiinder-mp3pm_tS9tgUHL.mp3"></audio>
+
+
+<script>
+    const noBtn = document.getElementById("no");
+    const yesBtn = document.getElementById("yes");
+    const love = document.getElementById("love");
+    const song = document.getElementById("loveSong");
+
+    // NO button runs away
+    noBtn.addEventListener("mouseover", () => {
+        const x = Math.random() * 200 - 100;
+        const y = Math.random() * 100 - 50;
+        noBtn.style.transform = `translate(${x}px, ${y}px)`;
+    });
+
+    // YES = romance + music
+    yesBtn.addEventListener("click", () => {
+        love.style.display = "flex";
+        song.play(); // will play once you add src
+    });
+</script>
+
+</body>
+</html>
